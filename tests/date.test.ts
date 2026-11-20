@@ -13,4 +13,12 @@ describe("formatDate", () => {
   test("accepts a Date", () => {
     expect(formatDate(new Date("2026-01-05T12:00:00Z"))).toBe("5 Jan 2026");
   });
+
+  test("can show just the month and year", () => {
+    expect(formatDate("2024-11-03", { style: "monthYear" })).toBe("November 2024");
+  });
+
+  test("uses UK time for the month too, so a late order on the last day of June counts as July", () => {
+    expect(formatDate("2026-06-30T23:30:00Z", { style: "monthYear" })).toBe("July 2026");
+  });
 });
