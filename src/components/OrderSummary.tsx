@@ -1,6 +1,6 @@
 import { formatDate } from "@/utils/date";
 import type { Order } from "@/types";
-import { formatPrice } from "@/utils/money";
+import { formatPrice, multiplyMoney } from "@/utils/money";
 
 type OrderSummaryProps = {
   order: Order;
@@ -16,7 +16,7 @@ export function OrderSummary({ order }: OrderSummaryProps) {
       <ul className="lines">
         {order.lines.map((line) => (
           <li key={line.productId}>
-            {line.quantity} × {line.name} <span>{formatPrice(line.price * line.quantity)}</span>
+            {line.quantity} × {line.name} <span>{formatPrice(multiplyMoney(line.price, line.quantity))}</span>
           </li>
         ))}
       </ul>

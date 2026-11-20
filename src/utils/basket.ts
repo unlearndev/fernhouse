@@ -1,17 +1,18 @@
 import type { BasketItem } from "@/types";
+import { addMoney, multiplyMoney, pennies, sumMoney, type Money } from "@/utils/money";
 
-export const DELIVERY_CHARGE = 399; // in pennies
-export const FREE_DELIVERY_FROM = 4000; // in pennies
+export const DELIVERY_CHARGE = pennies(399);
+export const FREE_DELIVERY_FROM = pennies(4000);
 
-export function subtotal(items: BasketItem[]): number {
-  return items.reduce((sum, item) => sum + item.product.price * item.quantity, 0);
+export function subtotal(items: BasketItem[]): Money {
+  return sumMoney(items.map((item) => multiplyMoney(item.product.price, item.quantity)));
 }
 
-export function deliveryFor(amount: number): number {
-  return amount >= FREE_DELIVERY_FROM ? 0 : DELIVERY_CHARGE;
+export function deliveryFor(amount: Money): Money {
+  return amount >= FREE_DELIVERY_FROM ? pennies(0) : DELIVERY_CHARGE;
 }
 
-export function basketTotal(items: BasketItem[]): number {
+export function basketTotal(items: BasketItem[]): Money {
   const amount = subtotal(items);
-  return amount + deliveryFor(amount);
+  return addMoney(amount, deliveryFor(amount));
 }

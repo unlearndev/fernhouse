@@ -1,9 +1,10 @@
 import type { IncomingMessage, ServerResponse } from "node:http";
 import type { Order, OrderLine } from "../src/types.ts";
+import { addMoney, multiplyMoney, pennies, sumMoney } from "../src/utils/money.ts";
 import { customers, orders, products, reviews } from "./data.ts";
 
-const DELIVERY_CHARGE = 399;
-const FREE_DELIVERY_FROM = 4000;
+const DELIVERY_CHARGE = pennies(399);
+const FREE_DELIVERY_FROM = pennies(4000);
 
 type Next = (error?: unknown) => void;
 
@@ -53,8 +54,8 @@ export async function api(req: IncomingMessage, res: ServerResponse, next: Next)
       if (!product) throw new Error(`Unknown product ${item.productId}`);
       return { productId: product.id, name: product.name, price: product.price, quantity: item.quantity };
     });
-    const subtotal = lines.reduce((sum, line) => sum + line.price * line.quantity, 0);
-    const delivery = subtotal >= FREE_DELIVERY_FROM ? 0 : DELIVERY_CHARGE;
+    const subtotal = sumMoney(lines.map((line) => multiplyMoney(line.price, line.quantity)));
+    const delivery = subtotal >= FREE_DELIVERY_FROM ? pennies(0) : DELIVERY_CHARGE;
     const order: Order = {
       id: `FH-${1043 + orders.length - 3}`,
       customerId: "c1",
@@ -62,7 +63,7 @@ export async function api(req: IncomingMessage, res: ServerResponse, next: Next)
       status: "placed",
       lines,
       delivery,
-      total: subtotal + delivery,
+      total: addMoney(subtotal, delivery),
     };
     orders.unshift(order);
     return send(res, 201, order);

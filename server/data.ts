@@ -1,14 +1,15 @@
 import type { Customer, Order, Product, Review } from "../src/types.ts";
+import { pennies } from "../src/utils/money.ts";
 
 export const products: Product[] = [
-  { id: "monstera", name: "Monstera", description: "Big split leaves, happy in bright, indirect light.", price: 2499, stock: 12 },
-  { id: "snake-plant", name: "Snake Plant", description: "Upright leaves that cope with low light and forgetful watering.", price: 1899, stock: 20 },
-  { id: "pothos", name: "Golden Pothos", description: "A trailing plant for a shelf or a hanging pot.", price: 1299, stock: 0, restockOn: "2026-12-04" },
-  { id: "calathea", name: "Calathea", description: "Patterned leaves that fold up at night.", price: 2199, stock: 6 },
-  { id: "zz-plant", name: "ZZ Plant", description: "Glossy leaves and very little fuss.", price: 1999, stock: 9 },
-  { id: "fiddle-leaf", name: "Fiddle Leaf Fig", description: "A tall statement plant for a sunny corner.", price: 3999, stock: 3 },
-  { id: "peace-lily", name: "Peace Lily", description: "White flowers and a clear sign when it needs water.", price: 1599, stock: 15 },
-  { id: "string-of-pearls", name: "String of Pearls", description: "A trailing succulent with bead-like leaves.", price: 1499, stock: 0, restockOn: "2026-11-27" },
+  { id: "monstera", name: "Monstera", description: "Big split leaves, happy in bright, indirect light.", price: pennies(2499), stock: 12 },
+  { id: "snake-plant", name: "Snake Plant", description: "Upright leaves that cope with low light and forgetful watering.", price: pennies(1899), stock: 20 },
+  { id: "pothos", name: "Golden Pothos", description: "A trailing plant for a shelf or a hanging pot.", price: pennies(1299), stock: 0, restockOn: "2026-12-04" },
+  { id: "calathea", name: "Calathea", description: "Patterned leaves that fold up at night.", price: pennies(2199), stock: 6 },
+  { id: "zz-plant", name: "ZZ Plant", description: "Glossy leaves and very little fuss.", price: pennies(1999), stock: 9 },
+  { id: "fiddle-leaf", name: "Fiddle Leaf Fig", description: "A tall statement plant for a sunny corner.", price: pennies(3999), stock: 3 },
+  { id: "peace-lily", name: "Peace Lily", description: "White flowers and a clear sign when it needs water.", price: pennies(1599), stock: 15 },
+  { id: "string-of-pearls", name: "String of Pearls", description: "A trailing succulent with bead-like leaves.", price: pennies(1499), stock: 0, restockOn: "2026-11-27" },
 ];
 
 export const customers: Customer[] = [
@@ -21,9 +22,9 @@ export const orders: Order[] = [
     customerId: "c1",
     placedAt: "2026-11-16T09:12:00Z",
     status: "placed",
-    lines: [{ productId: "calathea", name: "Calathea", price: 2199, quantity: 1 }],
-    delivery: 399,
-    total: 2598,
+    lines: [{ productId: "calathea", name: "Calathea", price: pennies(2199), quantity: 1 }],
+    delivery: pennies(399),
+    total: pennies(2598),
   },
   {
     id: "FH-1031",
@@ -32,11 +33,11 @@ export const orders: Order[] = [
     status: "dispatched",
     dispatchedAt: "2026-11-04T08:05:00Z",
     lines: [
-      { productId: "monstera", name: "Monstera", price: 2499, quantity: 1 },
-      { productId: "pothos", name: "Golden Pothos", price: 1299, quantity: 2 },
+      { productId: "monstera", name: "Monstera", price: pennies(2499), quantity: 1 },
+      { productId: "pothos", name: "Golden Pothos", price: pennies(1299), quantity: 2 },
     ],
-    delivery: 0,
-    total: 5097,
+    delivery: pennies(0),
+    total: pennies(5097),
   },
   {
     id: "FH-0987",
@@ -45,9 +46,9 @@ export const orders: Order[] = [
     status: "delivered",
     dispatchedAt: "2026-09-22T07:50:00Z",
     deliveredAt: "2026-09-24T13:15:00Z",
-    lines: [{ productId: "snake-plant", name: "Snake Plant", price: 1899, quantity: 1 }],
-    delivery: 399,
-    total: 2298,
+    lines: [{ productId: "snake-plant", name: "Snake Plant", price: pennies(1899), quantity: 1 }],
+    delivery: pennies(399),
+    total: pennies(2298),
   },
 ];
 

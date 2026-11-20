@@ -1,7 +1,7 @@
 import { Button } from "@/components/ui/Button";
 import type { BasketItem } from "@/types";
 import { basketTotal, deliveryFor, subtotal } from "@/utils/basket";
-import { formatPrice } from "@/utils/money";
+import { formatPrice, multiplyMoney } from "@/utils/money";
 
 type BasketPageProps = {
   items: BasketItem[];
@@ -19,7 +19,7 @@ export function BasketPage({ items, onRemove }: BasketPageProps) {
       <ul className="lines">
         {items.map((item) => (
           <li key={item.product.id}>
-            {item.quantity} × {item.product.name} <span>{formatPrice(item.product.price * item.quantity)}</span>
+            {item.quantity} × {item.product.name} <span>{formatPrice(multiplyMoney(item.product.price, item.quantity))}</span>
             <Button variant="secondary" onClick={() => onRemove(item.product.id)}>
               Remove
             </Button>

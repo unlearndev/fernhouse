@@ -1,8 +1,10 @@
+import type { Money } from "@/utils/money";
+
 export type Product = {
   id: string;
   name: string;
   description: string;
-  price: number; // in pennies
+  price: Money;
   stock: number;
   restockOn?: string;
 };
@@ -10,7 +12,7 @@ export type Product = {
 export type OrderLine = {
   productId: string;
   name: string;
-  price: number; // in pennies
+  price: Money;
   quantity: number;
 };
 
@@ -24,8 +26,8 @@ export type Order = {
   dispatchedAt?: string;
   deliveredAt?: string;
   lines: OrderLine[];
-  delivery: number; // in pennies
-  total: number; // in pennies
+  delivery: Money;
+  total: Money;
 };
 
 export type Customer = {
