@@ -2,6 +2,7 @@ import js from "@eslint/js";
 import tseslint from "typescript-eslint";
 import globals from "globals";
 import { defineConfig } from "eslint/config";
+import { useFormatDate } from "./eslint-rules/use-format-date.js";
 
 export default defineConfig([
   { ignores: ["dist", ".rule-test"] },
@@ -15,14 +16,11 @@ export default defineConfig([
   },
   {
     files: ["src/**/*.{ts,tsx}"],
+    plugins: {
+      fernhouse: { rules: { "use-format-date": useFormatDate } },
+    },
     rules: {
-      "no-restricted-properties": [
-        "error",
-        {
-          property: "toLocaleDateString",
-          message: "Use formatDate(date) from '@/utils/date' instead. If it can't show the date the way you need, add an option to formatDate.",
-        },
-      ],
+      "fernhouse/use-format-date": "error",
     },
   },
 ]);
