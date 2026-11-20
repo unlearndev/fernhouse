@@ -1,3 +1,4 @@
+import { formatDate } from "@/utils/date";
 import { useEffect, useState } from "react";
 import type { Review } from "@/types";
 
@@ -22,7 +23,7 @@ export function ReviewList({ productId }: ReviewListProps) {
         <li key={review.id}>
           <p>
             <strong>{"★".repeat(review.rating)}</strong> {review.author},{" "}
-            {new Date(review.createdAt).toLocaleDateString()}
+            {formatDate(new Date(review.createdAt))}
           </p>
           <p>{review.body}</p>
         </li>

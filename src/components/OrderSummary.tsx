@@ -1,3 +1,4 @@
+import { formatDate } from "@/utils/date";
 import type { Order } from "@/types";
 import { formatPrice } from "@/utils/money";
 
@@ -10,8 +11,8 @@ export function OrderSummary({ order }: OrderSummaryProps) {
     <section className="summary">
       <h2>Order {order.id}</h2>
       <p className="status">{order.status}</p>
-      {order.dispatchedAt && <p>Dispatched on {new Date(order.dispatchedAt).toLocaleDateString()}</p>}
-      {order.deliveredAt && <p>Delivered on {new Date(order.deliveredAt).toLocaleDateString()}</p>}
+      {order.dispatchedAt && <p>Dispatched on {formatDate(new Date(order.dispatchedAt))}</p>}
+      {order.deliveredAt && <p>Delivered on {formatDate(new Date(order.deliveredAt))}</p>}
       <ul className="lines">
         {order.lines.map((line) => (
           <li key={line.productId}>

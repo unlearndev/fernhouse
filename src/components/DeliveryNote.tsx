@@ -1,3 +1,4 @@
+import { formatDate } from "@/utils/date";
 function addWorkingDays(from: Date, days: number): Date {
   const date = new Date(from);
   let added = 0;
@@ -10,5 +11,5 @@ function addWorkingDays(from: Date, days: number): Date {
 
 export function DeliveryNote() {
   const deliveryBy = addWorkingDays(new Date(), 2);
-  return <p className="note">Order today for delivery by {deliveryBy.toLocaleDateString()}.</p>;
+  return <p className="note">Order today for delivery by {formatDate(deliveryBy)}.</p>;
 }

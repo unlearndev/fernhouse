@@ -1,3 +1,4 @@
+import { formatDate } from "@/utils/date";
 import type { Order } from "@/types";
 import { formatPrice } from "@/utils/money";
 
@@ -22,7 +23,7 @@ export function OrderList({ orders }: OrderListProps) {
             <td>
               <a href={`#/orders/${order.id}`}>{order.id}</a>
             </td>
-            <td>{new Date(order.placedAt).toLocaleDateString()}</td>
+            <td>{formatDate(new Date(order.placedAt))}</td>
             <td className="status">{order.status}</td>
             <td>{formatPrice(order.total)}</td>
           </tr>
