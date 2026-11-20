@@ -13,6 +13,7 @@ export function OrderPage({ id }: OrderPageProps) {
   return (
     <>
       <a href="#/orders">← Your orders</a>
+      <p className="muted">Placed on {new Date(order.placedAt).toLocaleDateString()}</p>
       <OrderSummary order={order} />
     </>
   );
