@@ -1,0 +1,55 @@
+:root {
+  --green: #2f6b4f;
+  --green-dark: #22503a;
+  --leaf: #e8f1ea;
+  --ink: #1d2420;
+  --muted: #5f6b64;
+  --line: #d6e0d9;
+  --error: #b42318;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: var(--ink);
+  background: #fbfcfb;
+}
+
+body { margin: 0; }
+a { color: var(--green); }
+h1, h2, h3 { margin: 0.6em 0 0.4em; }
+
+.header { display: flex; justify-content: space-between; align-items: center; padding: 16px 32px; background: var(--green); }
+.header a { color: white; text-decoration: none; margin-left: 20px; }
+.logo { font-size: 1.4rem; font-weight: 700; margin-left: 0 !important; }
+.main { max-width: 880px; margin: 0 auto; padding: 24px 32px 48px; }
+.footer { border-top: 1px solid var(--line); padding: 24px 32px; background: var(--leaf); }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
+.card { border: 1px solid var(--line); border-radius: 10px; padding: 16px; background: white; }
+.card a { text-decoration: none; }
+.muted { color: var(--muted); }
+.price { font-weight: 700; font-size: 1.1rem; }
+.note { background: var(--leaf); border-radius: 8px; padding: 8px 12px; }
+.status { text-transform: capitalize; }
+
+.button { border: none; border-radius: 8px; padding: 9px 16px; font: inherit; cursor: pointer; }
+.button-primary { background: var(--green); color: white; }
+.button-primary:hover { background: var(--green-dark); }
+.button-secondary { background: white; color: var(--green); border: 1px solid var(--green); }
+.button:disabled { opacity: 0.6; cursor: default; }
+
+.form { display: grid; gap: 14px; max-width: 420px; }
+.form label { display: grid; gap: 4px; }
+.field { display: grid; gap: 4px; }
+input, textarea, select { font: inherit; padding: 8px 10px; border: 1px solid var(--line); border-radius: 6px; }
+input[aria-invalid] { border-color: var(--error); }
+.field-error, .form-error { color: var(--error); margin: 0; font-size: 0.9rem; }
+.newsletter { display: flex; gap: 12px; align-items: end; }
+.newsletter label { display: grid; gap: 4px; }
+
+.orders { width: 100%; border-collapse: collapse; }
+.orders th, .orders td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--line); }
+.lines { list-style: none; padding: 0; }
+.lines li, .summary > p { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; }
+.total { font-weight: 700; }
+.details { display: grid; grid-template-columns: 160px 1fr; gap: 8px; }
+.details dt { color: var(--muted); }
+.details dd { margin: 0; }
+.reviews { padding-left: 18px; }
