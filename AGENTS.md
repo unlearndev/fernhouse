@@ -10,4 +10,3 @@ Fernhouse is an online shop for house plants: a React app with a small JSON API 
 ## Rules
 
 - Prices are stored in pennies.
-- Never show customers exact stock numbers. If a plant has fewer than 5 left, show "Only a few left".
