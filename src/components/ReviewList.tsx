@@ -1,3 +1,4 @@
+import { formatDate } from "@/utils/date";
 import { Star } from "lucide-react";
 import { useEffect, useState } from "react";
 import type { Review } from "@/types";
@@ -27,7 +28,7 @@ export function ReviewList({ productId }: ReviewListProps) {
                 <Star key={i} size={16} strokeWidth={1.75} fill="currentColor" />
               ))}
             </span> {review.author},{" "}
-            {new Date(review.createdAt).toLocaleDateString()}
+            {formatDate(new Date(review.createdAt))}
           </p>
           <p>{review.body}</p>
         </li>

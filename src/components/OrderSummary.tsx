@@ -1,3 +1,4 @@
+import { formatDate } from "@/utils/date";
 import type { Order } from "@/types";
 import { formatPrice } from "@/utils/money";
 import { StatusBadge } from "./ui/StatusBadge";
@@ -13,8 +14,8 @@ export function OrderSummary({ order }: OrderSummaryProps) {
       <p>
         <StatusBadge status={order.status} />
       </p>
-      {order.dispatchedAt && <p>Dispatched on {new Date(order.dispatchedAt).toLocaleDateString()}</p>}
-      {order.deliveredAt && <p>Delivered on {new Date(order.deliveredAt).toLocaleDateString()}</p>}
+      {order.dispatchedAt && <p>Dispatched on {formatDate(new Date(order.dispatchedAt))}</p>}
+      {order.deliveredAt && <p>Delivered on {formatDate(new Date(order.deliveredAt))}</p>}
       <ul className="lines">
         {order.lines.map((line) => (
           <li key={line.productId}>
