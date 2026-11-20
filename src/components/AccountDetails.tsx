@@ -1,12 +1,11 @@
 import type { Customer } from "@/types";
+import { formatDate } from "@/utils/date";
 
 type AccountDetailsProps = {
   customer: Customer;
 };
 
 export function AccountDetails({ customer }: AccountDetailsProps) {
-  const memberSince = new Date(customer.memberSince).toLocaleDateString("en-GB", { month: "long", year: "numeric" });
-
   return (
     <dl className="details">
       <dt>Name</dt>
@@ -14,7 +13,7 @@ export function AccountDetails({ customer }: AccountDetailsProps) {
       <dt>Email</dt>
       <dd>{customer.email}</dd>
       <dt>Member since</dt>
-      <dd>{memberSince}</dd>
+      <dd>{formatDate(customer.memberSince, { style: "monthYear" })}</dd>
       <dt>Loyalty points</dt>
       <dd>{customer.loyaltyPoints}</dd>
     </dl>
