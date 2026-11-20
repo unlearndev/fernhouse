@@ -25,6 +25,7 @@ export function OrderPage({ id }: OrderPageProps) {
           <h1>{order.id}</h1>
         </div>
       </header>
+      <p className="muted">Placed on {new Date(order.placedAt).toLocaleDateString()}</p>
       <OrderSummary order={order} />
     </>
   );
