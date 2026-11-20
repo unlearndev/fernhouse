@@ -13,4 +13,16 @@ export default defineConfig([
       globals: { ...globals.browser, ...globals.node },
     },
   },
+  {
+    files: ["src/**/*.{ts,tsx}"],
+    rules: {
+      "no-restricted-properties": [
+        "error",
+        {
+          property: "toLocaleDateString",
+          message: "Use formatDate(date) from '@/utils/date' instead. If it can't show the date the way you need, add an option to formatDate.",
+        },
+      ],
+    },
+  },
 ]);
