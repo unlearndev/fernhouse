@@ -1,6 +1,6 @@
 # Fernhouse
 
-An online shop for house plants, built as the demo project for the Unlearn course "7 Ways to Make Your Coding Agent Follow Your Rules". Customers browse plants, add them to a basket, check out and track their orders.
+An online shop for house plants, built as the demo project for the Unlearn course "Rules Your AI Agent Can’t Ignore". Customers browse plants, add them to a basket, check out and track their orders.
 
 React and TypeScript on Vite, with a small JSON API mounted on Vite's dev server (`server/`). Data is in memory.
 
